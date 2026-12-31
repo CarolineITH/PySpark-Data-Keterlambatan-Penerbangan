@@ -1,0 +1,88 @@
+===== TANPA FILTER TAHUN =====
+== Physical Plan ==
+AdaptiveSparkPlan (6)
++- HashAggregate (5)
+   +- Exchange (4)
+      +- HashAggregate (3)
+         +- Project (2)
+            +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [1]: [Year#382]
+Batched: true
+Location: InMemoryFileIndex [file:/content/proyek-bigdata-airline/results/parquet]
+ReadSchema: struct<>
+
+(2) Project
+Output: []
+Input [1]: [Year#382]
+
+(3) HashAggregate
+Input: []
+Keys: []
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#478L]
+Results [1]: [count#479L]
+
+(4) Exchange
+Input [1]: [count#479L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1191]
+
+(5) HashAggregate
+Input [1]: [count#479L]
+Keys: []
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#429L]
+Results [1]: [count(1)#429L AS TotalFlights#383L]
+
+(6) AdaptiveSparkPlan
+Output [1]: [TotalFlights#383L]
+Arguments: isFinalPlan=false
+
+
+
+===== DENGAN FILTER TAHUN =====
+== Physical Plan ==
+AdaptiveSparkPlan (6)
++- HashAggregate (5)
+   +- Exchange (4)
+      +- HashAggregate (3)
+         +- Project (2)
+            +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [1]: [Year#382]
+Batched: true
+Location: InMemoryFileIndex [file:/content/proyek-bigdata-airline/results/parquet]
+PartitionFilters: [isnotnull(Year#382), (Year#382 = 2008)]
+ReadSchema: struct<>
+
+(2) Project
+Output: []
+Input [1]: [Year#382]
+
+(3) HashAggregate
+Input: []
+Keys: []
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#480L]
+Results [1]: [count#481L]
+
+(4) Exchange
+Input [1]: [count#481L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1206]
+
+(5) HashAggregate
+Input [1]: [count#481L]
+Keys: []
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#477L]
+Results [1]: [count(1)#477L AS TotalFlights#431L]
+
+(6) AdaptiveSparkPlan
+Output [1]: [TotalFlights#431L]
+Arguments: isFinalPlan=false
+
+
